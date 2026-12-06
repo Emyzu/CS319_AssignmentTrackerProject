@@ -113,14 +113,15 @@ nav {
     border-bottom: 1px solid #4f5d75;
 }
 
-.dashboard button {
+.dashboard button, .filterButton {
     background-color: #fff;
     width: 40%;
     height: 8vh;
     border-radius: 2rem;
     border:none;
     font-family: "Bebas Neue";
-    font-size: 2.5rem;
+    font-size: 2.2rem;
+    padding:.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -180,6 +181,7 @@ nav {
     flex-direction: column;
     gap:1rem;
     overflow-y: scroll;
+    font-family: "Quicksand", sans-serif;
 }
 
 .assignmentsList::-webkit-scrollbar {
@@ -266,6 +268,24 @@ nav {
     font-size:2rem;
 }
 
+.filterButton{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.filterButton select {
+    background-color: white;
+    padding:1rem;
+    width: 50%;
+    font-family: 'open sans';
+    border:none;
+    font-size: 1.2rem;
+}
+
+.filterButton:hover, .filterButton select{
+    cursor: pointer;
+}
+
 .assignmentDot {
     height: 10px;
     width:10px;
@@ -282,10 +302,3 @@ nav {
     margin-right: 6px;
 }
 
-/*
-black 4f5d75 
-Silver #bfc0c0
-White #ffffff
-Coral Glow #ef8354
-Blue Slate #4f5d75
-*/

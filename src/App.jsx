@@ -15,6 +15,8 @@ const App = () => {
 
   const assignmentDotColors = ["#FF0000", "#0000FF", "#00FF00"];
 
+  const [sortBy, setSortBy] = useState("default");
+
   const addAssignment = () => {
 
     if(assignmentName == "" || assignmentDate == "" || assignmentDescription == "" ){
@@ -42,6 +44,16 @@ const App = () => {
     setDisplayAssignmentPopup(true);
   }
 
+  const displayedAssignments = [...assignments].sort((a,b) => {
+    if(sortBy === "date"){
+      return a.date.localeCompare(b.date);
+    } 
+    if (sortBy === "alphabetical") {
+      return a.name.localeCompare(b.name);
+    }
+    return 0;
+  });
+
   return (
     <div className='wrapper'>
         <nav>
@@ -50,11 +62,18 @@ const App = () => {
         <div className="leftCol">
           <div className="dashboard">
             <button onClick={() => {setDisplayAssignmentPopup(!displayAssignmentPopup); setAssignmentDate("");}}>Add Assignment</button>
-            <button>filter by</button>
+            <div className="filterButton">
+              Filter By: 
+              <select className='filterMenu' value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                <option value={"default"}>Default</option>
+                <option value={"date"}>Due Date</option>
+                <option value={"alphabetical"}>Alphabetical</option>
+              </select>
+            </div>
           </div>
           <div className="assignmentsList">
-            {assignments.length == 0 ? "no assignments added yet" : (assignments.map((assignment) => (
-              <Assignment name={assignment.name} date={assignment.date} description={assignment.description} dotColor={assignment.dotColor} />
+            {displayedAssignments.length == 0 ? "No Assignments Added Yet." : (displayedAssignments.map((assignment, i) => (
+              <Assignment key={i} name={assignment.name} date={assignment.date} description={assignment.description} dotColor={assignment.dotColor} />
             )))}
           </div>
         </div>
