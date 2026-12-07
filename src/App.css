@@ -86,7 +86,7 @@ nav {
 }
 
 .addAssignmentContainer button:hover {
-    background-color: #394456;
+    background-color: #ef8354;
 }
 
 .assignmentTitle{
@@ -104,20 +104,22 @@ nav {
 
 .dashboard {
     background-color: #bfc0c0;
-    height: 15%;
+    height: 20%;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-around;
     z-index: 5;
+    flex-wrap: wrap;
     border-bottom: 1px solid #4f5d75;
+    padding:1rem;
+    gap:1rem;
 }
 
 .dashboard button, .filterButton {
     background-color: #fff;
-    width: 40%;
-    height: 8vh;
-    border-radius: 2rem;
+    width: calc(50% - 0.5rem);
+    height: 3rem;
     border:none;
     font-family: "Bebas Neue";
     font-size: 2.2rem;
@@ -126,12 +128,12 @@ nav {
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    transition: .2s ease-in-out all;
 }
 
-.dashboard button:hover{
-    background-color: #4f5d7563;
+.dashboard button:hover, .filterButton:hover{
+    background-color: #ef8354;
     color:white;
-    transform: scale(1.05);
 }
 
 .leftCol {
@@ -153,7 +155,7 @@ nav {
     align-items: center;
     justify-content: center;
     border-left: 1px solid #4f5d75;
-
+    flex-direction: column;
 }
 
 .calendar {
@@ -271,19 +273,25 @@ nav {
 .filterButton{
     display: flex;
     justify-content: space-evenly;
+    overflow: hidden;
 }
 
 .filterButton select {
-    background-color: white;
+    background-color: transparent;
     padding:1rem;
     width: 50%;
     font-family: 'open sans';
     border:none;
-    font-size: 1.2rem;
+    height: fit-content;
+    font-size: 1rem;
+}
+.filterMenu {
+    color:inherit;
 }
 
 .filterButton:hover, .filterButton select{
     cursor: pointer;
+    
 }
 
 .assignmentDot {
@@ -302,3 +310,63 @@ nav {
     margin-right: 6px;
 }
 
+/*
+black 4f5d75 
+Silver #bfc0c0
+White #ffffff
+Coral Glow #ef8354
+Blue Slate #4f5d75
+*/
+
+.musicControls {
+    display: flex;
+    width: 80%;
+    height: 10%;
+    justify-content: space-between;
+    padding:0 3rem;
+    align-items: center;
+    border:2px solid #495fc189;
+    margin-bottom: 2rem;
+    background-color: #4f5d75;
+    color: white;
+    font-family: 'open sans';
+    font-size: 1.2rem;
+    gap:2rem;
+}
+
+.musicControls select {
+    margin:0 1rem;
+    height: 2.3rem;
+    padding:.5rem;
+    font-size: 1rem;
+    overflow: none;
+}
+
+.musicControls button {
+    padding:1rem;
+    border-radius: 100%;
+    border:none;
+    background-color: #ef8354;
+    color:white;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}       
+
+.musicControls button:hover {
+    cursor: pointer;
+} 
+
+.musicControls button:active{
+    transform: scale(1.1);
+}
+
+.musicControls button:disabled {
+    opacity: 0.4;
+    background-color: #4f5d75;
+}
+
+.musicControls button:disabled:active {
+    transform: scale(1.1);
+}
