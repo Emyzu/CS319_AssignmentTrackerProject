@@ -21,7 +21,19 @@ const App = () => {
   }, []);
 
   const [displayAssignmentPopup, setDisplayAssignmentPopup] = useState(false); 
-  const [assignments, setAssignments] = useState([]);
+  const [assignments, setAssignments] = useState(() => {
+    try {
+      const saved = localStorage.getItem("assignments");
+      return saved ? JSON.parse(saved) : [];
+    } catch (error) {
+      console.log("Local storage error:", error);
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem("assignments", JSON.stringify(assignments));
+  }, [assignments]);
 
   const [assignmentName, setAssignmentName] = useState("");
   const [assignmentDate, setAssignmentDate] = useState("");
