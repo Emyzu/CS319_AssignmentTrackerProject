@@ -37,6 +37,7 @@ const App = () => {
       alert("Please fill out all the fields before submitting the assignment, thank you.");
     } else {
         const newAssignment = {
+          id: Date.now(),
           name: assignmentName,
           date: assignmentDate,
           description: assignmentDescription,
@@ -51,6 +52,10 @@ const App = () => {
         setAssignmentDescription("");
         setDisplayAssignmentPopup(!displayAssignmentPopup);
     }
+  }
+
+  const deleteAssignment = (deleteId) => {
+    setAssignments((prev) => prev.filter((item) => item.id !== deleteId));
   }
 
   const clickedDay = (date) => {
@@ -160,6 +165,16 @@ const App = () => {
     setDisplayTimer(false);
   }
 
+  const clearAssignments = () => {
+    if(assignments.length == 0) {
+      return;
+    }
+
+    if(confirm("Are you sure you want to clear all your assignments?")){
+      setAssignments([]);
+    }
+  }
+
   return (
     <div className='wrapper'>
         <nav>
@@ -177,11 +192,11 @@ const App = () => {
               </select>
             </div>
             <button onClick={() => setDisplayTimer(true)}>Focus Timer</button>
-             
+            <button onClick={clearAssignments} disabled={assignments.length === 0}>Clear Assignments</button>
           </div>
           <div className="assignmentsList">
             {displayedAssignments.length == 0 ? "No Assignments Added Yet." : (displayedAssignments.map((assignment, i) => (
-              <Assignment key={i} name={assignment.name} date={assignment.date} description={assignment.description} dotColor={assignment.dotColor} />
+              <Assignment key={assignment.id ?? i} name={assignment.name} date={assignment.date} description={assignment.description} dotColor={assignment.dotColor} onComplete={() => deleteAssignment(assignment.id)} />
             )))}
           </div>
         </div>
