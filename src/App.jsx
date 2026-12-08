@@ -10,7 +10,7 @@ const App = () => {
   useEffect(() => {
     const clicked = (e) => {
       if(e.target.closest("button:disabled")) {return}
-      if(e.target.closest("button, .filterButton, .musicButton, .x, .day")) {
+      if(e.target.closest("button, .filterButton, .musicButton, .x, .day, .timerX")) {
         clickSound.currentTime = 0;
         clickSound.play().catch(() => {});
       }
@@ -132,6 +132,33 @@ const App = () => {
     }
   }
 
+  const [displayTimer, setDisplayTimer] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  const [isRunning, setIsRunning] = useState(false);
+
+  useEffect(() => {
+    if(!isRunning) {
+      return;
+    }
+    const interval = setInterval(() => {
+      setSeconds((x) => x+1);
+    }, 1000)
+    return () => clearInterval(interval);
+  }, [isRunning]);
+
+  const formattingTimer = (totalSeconds) => {
+    const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+    const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+    const sec = String(Math.floor(totalSeconds % 60)).padStart(2, "0");
+
+    return `${hours}:${minutes}:${sec}`;
+  }
+
+  const closeTimer = () => {
+    setIsRunning(false);
+    setSeconds(0);
+    setDisplayTimer(false);
+  }
 
   return (
     <div className='wrapper'>
@@ -149,7 +176,7 @@ const App = () => {
                 <option value={"alphabetical"}>Alphabetical</option>
               </select>
             </div>
-            <button>Focus Timer</button>
+            <button onClick={() => setDisplayTimer(true)}>Focus Timer</button>
              
           </div>
           <div className="assignmentsList">
@@ -194,6 +221,21 @@ const App = () => {
             <button onClick={() => addAssignment()}>Submit</button>
           </div>
         </div>}
+
+        {displayTimer && (
+          <div className="timerContainer">
+              <div className='timerX' onClick={closeTimer}>X</div>
+              <div className="timerContent">
+                <p>TIMER</p>
+                <h1>{formattingTimer(seconds)}</h1>
+                <div className="controls">
+                  <button className='timerButton' onClick={() => setIsRunning((x) => !x)}>
+                    <ion-icon name={isRunning ? `pause-sharp` : "play-sharp"}></ion-icon>
+                  </button>
+                </div>
+              </div>
+          </div>
+        )}
 
     </div>
   )
